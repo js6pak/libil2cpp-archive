@@ -62,7 +62,8 @@ using (var repository = new Repository(repoPath))
         File.Copy(originalPath, destinationPath);
 
         Commands.Stage(repository, destinationPath);
-        var signature = new Signature(GitName, GitEMail, File.GetLastWriteTimeUtc(destinationPath));
+        // Checkout mtime would change the root hash every run, rewriting all tags; pinned to the root date already on the remote.
+        var signature = new Signature(GitName, GitEMail, new DateTimeOffset(2026, 11, 21, 18, 58, 40, TimeSpan.Zero));
         repository.Commit("Add schedule workflow", signature, signature);
     }
 
